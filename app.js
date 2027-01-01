@@ -88,7 +88,7 @@ questions.forEach(([title, tokens, docs, sources], index) => {
 const swarm = swarmBuild({
   key: "dino-ops-swarm",
   once: "session",
-  speed: 1.4,
+  speed: 0.9,
   trace: true,
   you: true,
   crew: {
