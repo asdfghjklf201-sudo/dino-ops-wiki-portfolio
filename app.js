@@ -1,4 +1,4 @@
-import { swarmBuild } from "./swarm-build.js";
+import { playCanvasSwarm } from "./swarm-canvas.js";
 
 const byId = id => document.getElementById(id);
 const menu = byId("menu");
@@ -56,7 +56,6 @@ questions.forEach(([title, tokens, docs, sources], index) => {
   const label = "Q" + String(index + 1).padStart(2, "0");
   const count = tokens.toLocaleString("ko-KR");
   const button = document.createElement("button");
-  button.setAttribute("data-swarm-bar", "");
   button.setAttribute("aria-label", label + " " + title + ", " + count + "토큰");
   button.setAttribute("aria-pressed", "false");
   const name = document.createElement("span");
@@ -84,25 +83,73 @@ questions.forEach(([title, tokens, docs, sources], index) => {
   if (index === 0) select();
 });
 
-// Signal Monochrome + Cobalt crew palette (high contrast on both white & black surfaces)
-const swarm = swarmBuild({
-  key: "dino-ops-swarm",
-  once: "session",
-  speed: 0.9,
-  trace: true,
-  you: true,
-  crew: {
-    planner: "#9ab5ff",
-    writer: "#e6e6e6",
-    stylist: "#d6e0ff",
-    retriever: "#f2f4f3",
-    eval: "#b8c9ff",
-    analyst: "#8caaff",
-    guardrail: "#a7bfff",
-    "red-team": "#ff8f8f",
-  },
-}).start();
+// vtrail-style Canvas cursor swarm reveal per section (IntersectionObserver + instant skip on interaction)
+const scenes = [...document.querySelectorAll("[data-swarm-scene]")];
+const seen = new WeakSet();
+let activeIntro = null;
+let activeScene = null;
+
+function skipActive() {
+  if (!activeIntro) return;
+  const intro = activeIntro;
+  activeIntro = null;
+  activeScene = null;
+  intro.skip();
+}
+
+function launchScene(scene) {
+  if (document.hidden || seen.has(scene)) return;
+  seen.add(scene);
+  skipActive();
+  activeScene = scene;
+  const isHero = scene.dataset.swarmScene === "hero";
+  const intro = playCanvasSwarm(scene, {
+    speed: isHero ? 0.95 : 1.05,
+    preserveInteractions: true,
+    names: ["지식", "관측", "검색", "검증"],
+    colors: ["#1F4DFF", "#4E73FF", "#7B99FF", "#5C6B8A"],
+    zIndex: 20,
+  });
+  activeIntro = intro;
+  intro.finished.then(() => {
+    if (activeIntro === intro) {
+      activeIntro = null;
+      activeScene = null;
+    }
+  });
+}
+
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.2) continue;
+      const scene = entry.target;
+      if (scene.dataset.swarmScene === "hero" && window.location.hash && window.location.hash !== "#top") {
+        seen.add(scene);
+        continue;
+      }
+      launchScene(scene);
+    }
+  }, { threshold: 0.2 });
+
+  scenes.forEach(s => observer.observe(s));
+
+  window.addEventListener("scroll", () => {
+    if (!activeScene) return;
+    const r = activeScene.getBoundingClientRect();
+    if (r.bottom <= 72 || r.top >= window.innerHeight) skipActive();
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) skipActive(); });
+  document.querySelector("main").addEventListener("pointerdown", skipActive);
+  document.querySelector("main").addEventListener("focusin", skipActive);
+}
 
 document.querySelectorAll("[data-replay-swarm]").forEach(btn => {
-  btn.onclick = () => swarm.replay();
+  btn.onclick = () => {
+    skipActive();
+    scenes.forEach(s => seen.delete(s));
+    window.scrollTo({ top: 0, behavior: "instant" });
+    const hero = document.querySelector('[data-swarm-scene="hero"]');
+    if (hero) setTimeout(() => launchScene(hero), 80);
+  };
 });
