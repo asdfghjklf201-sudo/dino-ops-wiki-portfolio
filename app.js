@@ -56,9 +56,18 @@ questions.forEach(([title, tokens, docs, sources], index) => {
   const button = document.createElement("button");
   button.setAttribute("aria-label", label + " " + title + ", " + count + "토큰");
   button.setAttribute("aria-pressed", "false");
+  const name = document.createElement("span");
+  name.className = "ql";
+  const code = document.createElement("span");
+  code.className = "qc";
+  code.textContent = label;
+  name.append(code, title);
   const bar = document.createElement("i");
   bar.style.width = tokens / maxTokens * 100 + "%";
-  button.append(label, bar, count);
+  const val = document.createElement("span");
+  val.className = "qv";
+  val.textContent = count;
+  button.append(name, bar, val);
   bars.append(button);
 
   function select() {
