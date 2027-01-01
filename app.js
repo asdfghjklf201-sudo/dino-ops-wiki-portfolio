@@ -108,7 +108,7 @@ function launchScene(scene) {
   const isHero = scene.dataset.swarmScene === "hero";
   const intro = playCanvasSwarm(scene, {
     speed: isHero ? 0.95 : 1.05,
-    preserveInteractions: true,
+    preserveInteractions: false,
     additionalRoots: isHero ? [headerEl, tickerEl] : [],
     names: ["지식", "관측", "검색", "검증"],
     colors: ["#1F4DFF", "#4E73FF", "#7B99FF", "#5C6B8A"],
@@ -144,7 +144,9 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
     if (r.bottom <= 72 || r.top >= window.innerHeight) skipActive();
   }, { passive: true });
   document.addEventListener("visibilitychange", () => { if (document.hidden) skipActive(); });
-  document.querySelector("main").addEventListener("pointerdown", skipActive);
+  document.addEventListener("pointerdown", event => {
+    if (!event.target.closest("[data-replay-swarm]")) skipActive();
+  });
   document.querySelector("main").addEventListener("focusin", skipActive);
 }
 
