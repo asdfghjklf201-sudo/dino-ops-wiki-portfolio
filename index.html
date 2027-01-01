@@ -27,7 +27,6 @@
 <div><p class="eyebrow">이승원 / AI Engineer (FDE) 포트폴리오</p>
 <h1>상태 갱신 LLM <em>0회, 0.20초</em><br>질문당 평균 입력 1,493토큰으로 답하는 쿠버네티스 운영 위키</h1></div>
 <div><p>비용이 드는 AI는 꼭 필요한 질문에만 1장 분량만 읽혀서 쓰고, 자주 바뀌는 현황판은 추가 비용 없는 자동화로 0.20초 만에 갱신한다. 정적 지식(LLM)과 실시간 관측(Python)을 나눠 직접 구현했다.</p>
-<p class="caption">대회 규정상 원자료와 소스 저장소는 비공개이며, 설계 구조와 실측 요약만 공개한다.</p>
 <div class="actions"><a class="pill primary" href="#demo">장애 전후 데모 보기</a><a class="pill" href="#architecture">케이스 스터디 읽기</a></div></div>
 </div>
 <div class="wave" aria-hidden="true">
@@ -108,8 +107,8 @@
 <div>03<h3>3종 에이전트 제약 기반 분업</h3><p>모델별 토큰 한도와 응답 지연 제약을 고려해 Gemini(시각과 총괄), Codex(구현과 검증), Claude(채용 관점 카피 검수)로 역할을 나눴다.</p></div>
 </div>
 <div id="verify" class="grid">
-<div><h3>공개 범위와 보안 원칙</h3><p>대회 규정에 따라 원자료와 소스 저장소를 비공개로 유지한다. 이 페이지의 데모는 익명화한 두 상태를 브라우저에서 전환한다.</p></div>
-<dl><dt>공개 범위</dt><dd>설계 구조와 로컬 실측 요약</dd><dt>비밀 경로 차단</dt><dd>비밀 정보가 있는 경로는 수집에서 제외</dd><dt>읽기 전용 검색</dt><dd>검색 과정에서 원자료 변경 차단</dd><dt>단일 API 추상화</dt><dd>모델 호출 지점을 한 곳으로 통합</dd><dt>자동 검증 24건</dt><dd>단위 테스트 24건 통과</dd></dl>
+<div><h3>운영 보안과 신뢰성 설계</h3><p>비밀 파일 접근을 코드 단계에서 막고, 읽기 전용 검색과 원자적 파일 교체로 운영 중 장애가 번지지 않게 설계했다.</p></div>
+<dl><dt>비밀 경로 차단</dt><dd>.env, .claude, .codex, .agents 및 경로 이탈 차단</dd><dt>읽기 전용 검색</dt><dd>웹 콘솔 SQLite 연결을 mode=ro로 제한</dd><dt>원자적 게시와 롤백</dt><dd>임시 파일 교체 및 실패 시 DB와 파일 자동 복원</dd><dt>단일 API 추상화</dt><dd>설정만으로 OpenAI와 Anthropic API 모두 지원</dd><dt>자동 검증 24건</dt><dd>증분 갱신, 경로 경계, 롤백 단위 테스트 24건 통과</dd></dl>
 </div></div></section>
 </main>
 <footer class="dark"><div class="wrap"><div><b>이승원</b> | AI Engineer (FDE)<p>공개 범위: 설계 구조와 실측 요약만 공개한다. 원자료와 소스 저장소는 대회 규정상 비공개다. 수치는 로컬 모의 환경 실측이다. 커서 조립 연출은 cursor-swarm-build (MIT)를 참고해 이식했다.</p></div>
