@@ -398,9 +398,14 @@ export function playCanvasSwarm(root, options = {}) {
   }
 
   endCurrent();
-  const layers = collectLayers(root).filter(({ element }) =>
-    !(options.preserveInteractions && (element.matches("a,[data-state],.pill") || element.querySelector("a,[data-state],.pill")))
-  );
+  const roots = [...(options.additionalRoots || []).filter(Boolean), root];
+  const dedup = new Set();
+  const layers = roots.flatMap(region => collectLayers(region)).filter(({ element }) => {
+    if (dedup.has(element)) return false;
+    dedup.add(element);
+    if (element.tagName === "HEADER") return false;
+    return !(options.preserveInteractions && (element.matches("a,[data-state],.pill,[data-replay-swarm]") || element.querySelector("a,[data-state],.pill,[data-replay-swarm]")));
+  });
   if (!layers.length) return { skip: () => {}, finished: Promise.resolve() };
 
   const cfg = {
@@ -428,8 +433,12 @@ export function playCanvasSwarm(root, options = {}) {
   canvas.style.cssText = `position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:${cfg.zIndex}`;
 
   const clip = () => {
-    const r = root.getBoundingClientRect();
-    canvas.style.clipPath = `inset(${Math.max(0, r.top)}px ${Math.max(0, window.innerWidth - r.right)}px ${Math.max(0, window.innerHeight - r.bottom)}px ${Math.max(0, r.left)}px)`;
+    const rects = roots.map(region => region.getBoundingClientRect());
+    const top = Math.min(...rects.map(r => r.top));
+    const left = Math.min(...rects.map(r => r.left));
+    const right = Math.max(...rects.map(r => r.right));
+    const bottom = Math.max(...rects.map(r => r.bottom));
+    canvas.style.clipPath = `inset(${Math.max(0, top)}px ${Math.max(0, window.innerWidth - right)}px ${Math.max(0, window.innerHeight - bottom)}px ${Math.max(0, left)}px)`;
   };
 
   let restore = () => {};

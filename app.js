@@ -97,6 +97,9 @@ function skipActive() {
   intro.skip();
 }
 
+const headerEl = document.querySelector("header");
+const tickerEl = document.querySelector(".ticker");
+
 function launchScene(scene) {
   if (document.hidden || seen.has(scene)) return;
   seen.add(scene);
@@ -106,9 +109,10 @@ function launchScene(scene) {
   const intro = playCanvasSwarm(scene, {
     speed: isHero ? 0.95 : 1.05,
     preserveInteractions: true,
+    additionalRoots: isHero ? [headerEl, tickerEl] : [],
     names: ["지식", "관측", "검색", "검증"],
     colors: ["#1F4DFF", "#4E73FF", "#7B99FF", "#5C6B8A"],
-    zIndex: 20,
+    zIndex: isHero ? 45 : 20,
   });
   activeIntro = intro;
   intro.finished.then(() => {

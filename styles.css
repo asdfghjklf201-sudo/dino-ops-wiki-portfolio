@@ -166,10 +166,11 @@ footer p {max-width:600px;margin-top:12px}
 }
 @media(max-width:719px) {
   .wrap {width:90%}
-  .nav {gap:12px}
-  .logo {font-size:17px;gap:8px;margin-right:auto}
-  .nav-replay {display:none}
-  .nav .pill {padding:8px 12px;min-height:36px;font-size:13px}
+  .nav {gap:8px}
+  .logo {font-size:16px;gap:6px;margin-right:auto}
+  .nav-cta {gap:8px}
+  .nav-replay {font-size:12px;padding:6px 2px;white-space:nowrap}
+  .nav .pill {padding:6px 10px;min-height:32px;font-size:12px;white-space:nowrap}
   #menu {display:block;padding:8px 0}
   nav {display:none;position:absolute;top:60px;left:0;width:100%;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 5%;gap:0}
   nav.open {display:grid}
