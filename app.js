@@ -88,7 +88,7 @@ questions.forEach(([title, tokens, docs, sources], index) => {
 const swarm = swarmBuild({
   key: "dino-ops-swarm",
   once: "session",
-  speed: 1.15,
+  speed: 1.4,
   trace: true,
   you: true,
   crew: {
@@ -103,7 +103,6 @@ const swarm = swarmBuild({
   },
 }).start();
 
-const replayBtn = byId("replay-swarm");
-if (replayBtn) {
-  replayBtn.onclick = () => swarm.replay();
-}
+document.querySelectorAll("[data-replay-swarm]").forEach(btn => {
+  btn.onclick = () => swarm.replay();
+});

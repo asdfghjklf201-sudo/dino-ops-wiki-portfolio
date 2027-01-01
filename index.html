@@ -20,26 +20,29 @@
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="swarm-build.css">
+<link rel="stylesheet" href="styles.css">
 <script type="module" src="app.js"></script>
 </head>
 <body id="top">
 <header><div class="wrap nav">
-<a class="logo" href="#top"><svg data-swarm-origin width="30" height="14" viewBox="0 0 30 14" aria-hidden="true"><path d="M0 9H6L10 3L15 12L21 3L25 9H30" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="21" cy="3" r="2.6" fill="var(--accent)"/></svg>dino ops wiki</a>
+<a class="logo" href="#top"><svg width="30" height="14" viewBox="0 0 30 14" aria-hidden="true"><path d="M0 9H6L10 3L15 12L21 3L25 9H30" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="21" cy="3" r="2.6" fill="var(--accent)"/></svg>dino ops wiki</a>
 <nav id="links" aria-label="섹션"><a href="#metrics">지표</a><a href="#demo">전후 데모</a><a href="#architecture">아키텍처</a><a href="#decisions">의사결정</a><a href="#verify">검증</a></nav>
+<div class="nav-cta">
+<button type="button" class="nav-replay" data-replay-swarm>빌드 재생</button>
 <a class="pill" href="#demo">장애 데모</a>
+</div>
 <button id="menu" aria-controls="links" aria-expanded="false">메뉴</button>
 </div></header>
 <main>
 <div class="ticker"><div class="wrap"><span><i class="dot alert"></i>상태 갱신 LLM 0회</span><span>갱신 지연 0.20초</span><span>평균 입력 1,493토큰</span><span>단위 테스트 24건</span><span>공개 범위: 구조와 실측 요약</span></div></div>
 <div class="hero-region" data-swarm>
 <div class="wrap grid hero">
-<div><p class="eyebrow" data-swarm-step="fetch" data-swarm-label="profile">이승원 / AI Engineer (FDE) 포트폴리오</p>
-<h1 data-swarm-step="type" data-swarm-cps="52" data-swarm-attack="0회>99회" data-swarm-label="hero headline">상태 갱신 LLM 0회, 0.20초<br>질문당 평균 입력 1,493토큰으로 답하는 쿠버네티스 운영 위키</h1></div>
+<div><p class="eyebrow" data-swarm-origin data-swarm-step="reveal" data-swarm-label="profile">이승원 / AI Engineer (FDE) 포트폴리오</p>
+<h1 data-swarm-step="type" data-swarm-cps="64" data-swarm-attack="0회>99회" data-swarm-label="hero headline">상태 갱신 LLM <em data-swarm-accent>0회, 0.20초</em><br>질문당 평균 입력 1,493토큰으로 답하는 쿠버네티스 운영 위키</h1></div>
 <div><p data-swarm-step="stream" data-swarm-label="value pitch">비용이 드는 AI는 꼭 필요한 질문에만 1장 분량만 읽혀서 쓰고, 자주 바뀌는 현황판은 추가 비용 없는 자동화로 0.20초 만에 갱신한다. 정적 지식(LLM)과 실시간 관측(Python)을 나눠 직접 구현했다.</p>
-<p class="caption">대회 규정상 원자료와 소스 저장소는 비공개이며, 설계 구조와 실측 요약만 공개한다.</p>
-<div class="actions" data-swarm-step="frame" data-swarm-label="hero cta"><a class="pill primary" href="#demo">장애 전후 데모 보기</a><a class="pill" href="#architecture">케이스 스터디 읽기</a></div></div>
+<p class="caption" data-swarm-step="reveal" data-swarm-label="scope notice">대회 규정상 원자료와 소스 저장소는 비공개이며, 설계 구조와 실측 요약만 공개한다.</p>
+<div class="actions" data-swarm-step="reveal" data-swarm-label="hero cta"><a class="pill primary" href="#demo">장애 전후 데모 보기</a><a class="pill" href="#architecture">케이스 스터디 읽기</a></div></div>
 </div>
 <div class="wave" aria-hidden="true" data-swarm-step="frame" data-swarm-label="signal waveform">
 <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
@@ -47,19 +50,19 @@
 <path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M0 141H66L74 135L81 145L87 141H170L178 129L185 153L192 141H244L255 140L264 105L273 166L283 129L293 141H384L396 136L407 142H463L475 118L482 158L493 141H600L612 138L622 145L633 141H704L715 126L726 152L738 141H805L814 137L822 145L830 141H902L914 117L923 159L935 141H986L1000 158L1012 101L1021 174L1036.8 40L1053 175L1064 111L1078 150L1091 137L1100 141H1178L1186 134L1194 144L1202 141H1334L1343 132L1352 148L1361 141H1440"/>
 </svg><i class="dot alert pulse"></i><span>NodeCordoned 감지 / 위키 갱신 0.20초 / LLM 0회</span></div>
 <section id="metrics"><div class="wrap">
-<h2 class="sec-head" style="--at:18%"><small>01</small>운영 지표</h2>
-<div class="stats">
+<h2 class="sec-head" style="--at:18%" data-swarm-step="reveal" data-swarm-label="metrics heading"><small>01</small>운영 지표</h2>
+<div class="stats" data-swarm-step="reveal" data-swarm-label="metrics strip">
 <div><i class="dot alert"></i>상태 갱신<strong><em data-swarm-step="count" data-swarm-label="llm calls">0회</em> / 0.20초</strong><p>로컬 Prometheus v3.5.0 모의 시나리오 실측</p></div>
 <div>질문당 입력<strong data-swarm-step="count" data-swarm-label="avg tokens">1,493토큰</strong><p>10문항 평가 세트, 범위 1,169~1,680</p></div>
 <div>지식 변환<strong>71개 → <span data-swarm-step="count" data-swarm-label="wiki pages">50페이지</span></strong><p>원자료 54,858자를 정적 31 + 동적 19페이지로 정리</p></div>
 <div>구현 규모<strong>2,329줄 / <span data-swarm-step="count" data-swarm-label="unit tests">24건</span></strong><p>Python 10모듈, PyYAML 1개, GPU 불필요</p></div>
 </div>
-<p class="caption swarm-credit" data-swarm-credit hidden>에이전트 {agents}명이 페이지를 조립하고 변조 시도 {attacks}건을 차단했다.</p>
+<p class="caption swarm-credit" data-swarm-credit hidden>Built by {agents} agents / {attacks} injection blocked</p>
 </div></section>
 </div>
 <section id="demo" class="dark" data-swarm><div class="wrap">
 <h2 class="sec-head" style="--at:36%"><small>02</small>장애 전후 데모</h2>
-<div class="dash" data-swarm-step="frame" data-swarm-label="interactive console">
+<div class="dash" data-swarm-step="reveal" data-swarm-label="interactive console">
 <article>
 <h3>장애 전후 비교</h3>
 <div class="actions"><button class="pill" aria-pressed="true" data-state="before">BEFORE 정상</button><button class="pill" aria-pressed="false" data-state="after">AFTER 장애</button></div>
@@ -126,5 +129,5 @@
 </div></div></section>
 </main>
 <footer class="dark"><div class="wrap"><div><b>이승원</b> | AI Engineer (FDE)<p>공개 범위: 설계 구조와 실측 요약만 공개한다. 원자료와 소스 저장소는 대회 규정상 비공개다. 수치는 로컬 모의 환경 실측이다. 빌드 연출은 swarm-build (MIT)를 적용했다.</p></div>
-<div class="foot-right"><div class="foot-actions"><button type="button" id="replay-swarm" class="pill foot-btn">에이전트 빌드 다시 보기</button></div>24/24 테스트 통과, 공개 파일 허용목록 검증<div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></footer>
+<div class="foot-right"><div class="foot-actions"><button type="button" id="replay-swarm" class="pill foot-btn" data-replay-swarm>에이전트 빌드 다시 보기</button></div>24/24 테스트 통과, 공개 파일 허용목록 검증<div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></footer>
 </body></html>
