@@ -1,3 +1,5 @@
+import { swarmBuild } from "./swarm-build.js";
+
 const byId = id => document.getElementById(id);
 const menu = byId("menu");
 function setMenu(open) {
@@ -54,6 +56,7 @@ questions.forEach(([title, tokens, docs, sources], index) => {
   const label = "Q" + String(index + 1).padStart(2, "0");
   const count = tokens.toLocaleString("ko-KR");
   const button = document.createElement("button");
+  button.setAttribute("data-swarm-bar", "");
   button.setAttribute("aria-label", label + " " + title + ", " + count + "토큰");
   button.setAttribute("aria-pressed", "false");
   const name = document.createElement("span");
@@ -80,3 +83,27 @@ questions.forEach(([title, tokens, docs, sources], index) => {
   button.onclick = button.onfocus = button.onmouseenter = select;
   if (index === 0) select();
 });
+
+// Signal Monochrome + Cobalt crew palette (high contrast on both white & black surfaces)
+const swarm = swarmBuild({
+  key: "dino-ops-swarm",
+  once: "session",
+  speed: 1.15,
+  trace: true,
+  you: true,
+  crew: {
+    planner: "#9ab5ff",
+    writer: "#e6e6e6",
+    stylist: "#d6e0ff",
+    retriever: "#f2f4f3",
+    eval: "#b8c9ff",
+    analyst: "#8caaff",
+    guardrail: "#a7bfff",
+    "red-team": "#ff8f8f",
+  },
+}).start();
+
+const replayBtn = byId("replay-swarm");
+if (replayBtn) {
+  replayBtn.onclick = () => swarm.replay();
+}

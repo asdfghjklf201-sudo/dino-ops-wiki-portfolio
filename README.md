@@ -17,8 +17,9 @@
 - **케이스 스터디와 아키텍처**: 정적 지식(LLM)과 동적 관측(Python 0-LLM) 분리 설계 및 직접 내린 의사결정 3가지 정리
 
 ## 공개 범위 안내
-- 대회 규정상 원자료와 소스 코드 저장소는 비공개로 유지하며, 이 저장소에는 정적 포트폴리오 페이지(`index.html`, `styles.css`, `app.js`, `.nojekyll`)와 공개 가능한 설계 구조 및 로컬 실측 요약만 포함합니다.
+- 대회 규정상 원자료와 소스 코드 저장소는 비공개로 유지하며, 이 저장소에는 정적 포트폴리오 페이지(`index.html`, `styles.css`, `app.js`, `swarm-build.js`, `swarm-build.css`, `.nojekyll`)와 공개 가능한 설계 구조 및 로컬 실측 요약만 포함합니다.
 - 외부 빌드 도구나 프레임워크 없이 순수 HTML, CSS, JavaScript로 구성해 GitHub Pages로 배포했습니다.
+- 페이지 자동 조립 연출은 [harnoorDev/swarm-build](https://github.com/harnoorDev/swarm-build) (MIT License, [SWARM_BUILD_LICENSE.txt](SWARM_BUILD_LICENSE.txt))를 적용했습니다.
 
 ---
 
