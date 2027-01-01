@@ -144,18 +144,6 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
     if (r.bottom <= 72 || r.top >= window.innerHeight) skipActive();
   }, { passive: true });
   document.addEventListener("visibilitychange", () => { if (document.hidden) skipActive(); });
-  document.addEventListener("pointerdown", event => {
-    if (!event.target.closest("[data-replay-swarm]")) skipActive();
-  });
+  document.addEventListener("pointerdown", skipActive);
   document.querySelector("main").addEventListener("focusin", skipActive);
 }
-
-document.querySelectorAll("[data-replay-swarm]").forEach(btn => {
-  btn.onclick = () => {
-    skipActive();
-    scenes.forEach(s => seen.delete(s));
-    window.scrollTo({ top: 0, behavior: "instant" });
-    const hero = document.querySelector('[data-swarm-scene="hero"]');
-    if (hero) setTimeout(() => launchScene(hero), 80);
-  };
-});
