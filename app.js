@@ -22,7 +22,7 @@ const fields = [...document.querySelectorAll("#cluster dd, #summary, #path, #inp
 const before = fields.map(field => field.textContent);
 const after = [
   "Cordoned", "0/1 CrashLoopBackOff", "1 (NodeCordoned)",
-  "node-03이 cordon 상태이며 NodeCordoned 경보가 발화했다. 신규 파드 배치를 보류하고 의도된 유지보수 여부를 확인한다",
+  "node-03이 cordon 상태이며 NodeCordoned 경보가 발화했습니다. 신규 파드 배치를 보류하고 의도된 유지보수 여부를 확인해야 합니다.",
   "node-03 → NodeCordoned → change log → runbook", "입력 2,141토큰"
 ];
 states.forEach(button => {
