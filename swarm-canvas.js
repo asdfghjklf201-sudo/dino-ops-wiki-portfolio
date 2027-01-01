@@ -105,7 +105,7 @@ function classify(el) {
   const frame = toBox(el.getBoundingClientRect());
   if (frame.w < 2 || frame.h < 2) return null;
   const rtl = style.direction === "rtl";
-  if (MEDIA.has(el.localName)) return { element: el, kind: "media", box: frame, frame, chars: 0, rtl };
+  if (MEDIA.has(el.localName) || el.classList.contains("pulse")) return { element: el, kind: "media", box: frame, frame, chars: 0, rtl };
   const text = textArea(el);
   if (hasLook(style)) return { element: el, kind: "box", box: frame, frame, chars: text ? text.chars : 0, rtl };
   return text ? { element: el, kind: "text", box: text.box, frame, chars: text.chars, rtl } : null;
